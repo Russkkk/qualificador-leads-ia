@@ -52,13 +52,13 @@ def _get(url: str) -> str:
 
 def test_root_carrega(static_server_url):
     html = _get(f"{static_server_url}/")
-    assert "LeadRank | Qualificador de Leads com IA" in html
+    assert "LeadRank by ARK Studio | Qualificação de Leads" in html
 
 
 def test_cta_principal_clicavel():
     html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
     assert 'href="#lead-capture"' in html
-    assert "Quero testar agora" in html
+    assert "Quero o piloto" in html
 
 
 def test_links_termos_privacidade_abrem(static_server_url):
@@ -87,8 +87,8 @@ def test_formulario_tem_validacao_e_retorno_visual():
     assert "submitBtn.textContent = \"Enviando...\"" in js
     assert "SUBMIT_COOLDOWN_MS" in js
     assert "company_site" in js
-    assert "showStatus(\"Criando sua conta...\", \"warning\")" in js
-    assert "showStatus(\"Cadastro concluído. Redirecionando...\", \"success\")" in js
+    assert "showStatus(msg, \"warning\")" in js
+    assert "Recebemos seu pedido" in js
 
 
 def test_demo_embed_responsivo_com_fallback():
@@ -104,8 +104,8 @@ def test_demo_embed_responsivo_com_fallback():
 
 def test_secao_planos_transparente():
     html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
-    assert "Planos a partir de R$ 79/mês" in html
-    assert "Starter e Pro com checkout online" in html
+    assert "Planos a partir de R$ 697/mês" in html
+    assert "Essencial e Crescimento com implantação assistida" in html
 
 
 def test_termos_aponta_para_pagina_de_planos(static_server_url):

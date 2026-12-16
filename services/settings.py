@@ -67,8 +67,8 @@ PLAN_CATALOG = {
     "trial": {"price_brl_month": 0, "setup_fee_brl": 0, "lead_limit_month": 100},
     "starter": {"price_brl_month": 697, "setup_fee_brl": 2497, "lead_limit_month": 1000},
     "pro": {"price_brl_month": 1197, "setup_fee_brl": 3997, "lead_limit_month": 5000},
-    "enterprise": {"price_brl_month": 279, "setup_fee_brl": 0, "lead_limit_month": 20000},
-    "vip": {"price_brl_month": 279, "setup_fee_brl": 0, "lead_limit_month": 20000},
+    # Enterprise é apenas "sob consulta" via contato comercial (pricing.html);
+    # não é plano de checkout e não deve voltar ao catálogo com preço fixo.
 }
 
 MAX_PREVER_PAYLOAD_BYTES = int(os.getenv("MAX_PREVER_PAYLOAD_BYTES", "51200"))

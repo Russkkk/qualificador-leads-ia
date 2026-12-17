@@ -62,6 +62,17 @@ CORS(
 configure_logging()
 init_sentry()
 
+# Banco novo (ex.: Neon) nasce sem tabelas: aplica migrations na subida.
+# ensure_schema_once existia mas nunca era chamado.
+try:
+    from services.db import ensure_schema_once
+
+    _schema_ok, _schema_err = ensure_schema_once()
+    if not _schema_ok:
+        print(f"[WARN] ensure_schema falhou: {_schema_err}")
+except Exception as _exc:  # não derruba o boot; health_db expõe o problema
+    print(f"[WARN] ensure_schema exceção: {_exc!r}")
+
 
 @app.before_request
 def bind_request_context():

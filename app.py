@@ -51,7 +51,14 @@ if settings.TRUST_PROXY:
         # Fallback silencioso (não deve quebrar startup).
         pass
 
-CORS(app, resources={r"/*": {"origins": settings.ALLOWED_ORIGINS, "supports_credentials": False}})
+CORS(
+    app,
+    resources={r"/*": {"origins": settings.ALLOWED_ORIGINS, "supports_credentials": False}},
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "X-API-KEY", "X-Request-ID"],
+    expose_headers=["X-API-KEY", "X-Request-ID", "Content-Disposition"],
+    max_age=86400,
+)
 configure_logging()
 init_sentry()
 
@@ -162,6 +169,16 @@ def apply_security_headers(response):
     if origin and _is_allowed_origin(origin):
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers.setdefault("Vary", "Origin")
+        # Preflight precisa de Allow-Methods/Allow-Headers ou o navegador
+        # bloqueia o POST seguinte (visto em produção 2026-12-16).
+        response.headers.setdefault(
+            "Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        )
+        response.headers.setdefault(
+            "Access-Control-Allow-Headers",
+            "Content-Type, Authorization, X-API-KEY, X-Request-ID",
+        )
+        response.headers.setdefault("Access-Control-Max-Age", "86400")
     else:
         response.headers.pop("Access-Control-Allow-Origin", None)
 

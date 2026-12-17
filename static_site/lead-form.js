@@ -8,7 +8,7 @@ const OFFLINE_META_KEY = "leadrank_lead_offline_meta";
 const STORAGE_TTL_MS = 24 * 60 * 60 * 1000;
 const SUBMIT_COOLDOWN_MS = 15 * 1000;
 const LAST_SUBMIT_KEY = "leadrank_last_submit_ts";
-const REQUEST_TIMEOUT_MS = 12000;
+const REQUEST_TIMEOUT_MS = 60000; // backend Free hiberna: primeira resposta pode levar ~1 min
 
 const normalizePhone = (raw) => String(raw || "").replace(/\D+/g, "");
 
